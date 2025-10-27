@@ -1,0 +1,297 @@
+/* Загальні стилі */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #111; 
+    color: #f1f1f1;
+    line-height: 1.6;
+}
+
+/* Шапка */
+header {
+    position: relative;
+    background: linear-gradient(90deg, #8b0000, #d90000); 
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: fadeInDown 1s ease;
+}
+.photo-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+    .photo-grid figure {
+        background: #222;
+        border: 2px solid #b22222;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        width: 180px; /* однаковий розмір контейнера */
+        height: 250px;
+    }
+
+    .photo-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* щоб фото не спотворювалося */
+        display: block;
+    }
+
+    .photo-grid figure:hover img {
+        transform: scale(1.1);
+    }
+
+    .photo-grid figure:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(178,34,34,0.7);
+    }
+
+/* Меню */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    padding: 6px 12px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+    nav a:hover {
+        border-color: #fff;
+        background-color: #b22222;
+    }
+
+/* Основний блок */
+main {
+    max-width: 950px;
+    margin: 20px auto;
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    animation: fadeIn 1s ease;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 15px;
+    border-left: 4px solid #b22222;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+    section:hover {
+        transform: translateY(-5px);
+    }
+
+/* Фото */
+.photo-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+    .photo-grid figure {
+        background: #222;
+        border: 2px solid #b22222;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .photo-grid img {
+        width: 100%;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+
+    .photo-grid figure:hover img {
+        transform: scale(1.1);
+    }
+
+    .photo-grid figure:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(178,34,34,0.7);
+    }
+
+figcaption {
+    padding: 0.5rem;
+    text-align: center;
+    background: #b22222;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Таблиця */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+    table caption {
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: #ffcccc;
+    }
+
+thead {
+    background: #b22222;
+    color: #fff;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 10px;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+tfoot td {
+    background: #222;
+    color: #ffcccc;
+    font-weight: bold;
+}
+
+/* Підвал */
+footer {
+    text-align: center;
+    background: #000;
+    color: #aaa;
+    padding: 12px;
+    border-top: 2px solid #b22222;
+    margin-top: 30px;
+}
+
+/* Contact page layout */
+.contact-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.registration, .login, .feedback {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #222;
+    border: 2px solid #b22222;
+    border-radius: 8px;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+    .registration:hover,
+    .login:hover,
+    .feedback:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 14px rgba(178,34,34,0.6);
+    }
+
+/* Анімації */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.team-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+/* текст займає більше місця */
+.team-text {
+    flex: 2;
+}
+
+.stack-gallery {
+    position: relative;
+    width: 220px; /* ширина стопки */
+    height: 150px; /* висота стопки */
+    flex: 1;
+}
+
+    /* усі фото однакового розміру */
+    .stack-gallery img {
+        position: absolute;
+        width: 220px; /* однакова ширина */
+        height: 150px; /* однакова висота */
+        object-fit: cover; /* обрізає зображення без спотворення */
+        border: 3px solid #fff;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+        /* перше фото */
+        .stack-gallery img:nth-child(1) {
+            z-index: 3;
+            top: 0;
+            left: 0;
+        }
+
+        /* друге фото */
+        .stack-gallery img:nth-child(2) {
+            z-index: 2;
+            top: 15px;
+            left: 15px;
+        }
+
+        /* третє фото */
+        .stack-gallery img:nth-child(3) {
+            z-index: 1;
+            top: 30px;
+            left: 30px;
+        }
+
+        /* ефект наведення */
+        .stack-gallery img:hover {
+            transform: scale(1.05);
+            z-index: 5;
+        }

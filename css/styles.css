@@ -1,68 +1,43 @@
-/* Загальні стилі */
+/* ------------------------ */
+/*  ЗАГАЛЬНІ СТИЛІ */
+/* ------------------------ */
 body {
     font-family: Arial, sans-serif;
     margin: 0;
-    background: #111; 
+    background: #111;
     color: #f1f1f1;
     line-height: 1.6;
 }
 
-/* Шапка */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ------------------------ */
+/*  ШАПКА */
+/* ------------------------ */
 header {
-    position: relative;
-    background: linear-gradient(90deg, #8b0000, #d90000); 
-    color: white;
-    text-align: center;
-    padding: 20px 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
     position: sticky;
     top: 0;
     z-index: 1000;
+    background: linear-gradient(90deg, #8b0000, #d90000);
+    color: white;
+    text-align: center;
+    padding: 20px 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     animation: fadeInDown 1s ease;
 }
-.photo-grid {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
 
-    .photo-grid figure {
-        background: #222;
-        border: 2px solid #b22222;
-        border-radius: 12px;
-        overflow: hidden;
-        transition: transform 0.4s ease, box-shadow 0.4s ease;
-        width: 180px; /* однаковий розмір контейнера */
-        height: 250px;
-    }
-
-    .photo-grid img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover; /* щоб фото не спотворювалося */
-        display: block;
-    }
-
-    .photo-grid figure:hover img {
-        transform: scale(1.1);
-    }
-
-    .photo-grid figure:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 20px rgba(178,34,34,0.7);
-    }
-
-/* Меню */
 nav ul {
     list-style: none;
     padding: 0;
     margin: 10px 0 0 0;
-}
-
-nav li {
-    display: inline-block;
-    margin: 0 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 nav a {
@@ -79,14 +54,16 @@ nav a {
         background-color: #b22222;
     }
 
-/* Основний блок */
+/* ------------------------ */
+/*  ОСНОВНИЙ КОНТЕЙНЕР */
+/* ------------------------ */
 main {
     max-width: 950px;
     margin: 20px auto;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
     animation: fadeIn 1s ease;
 }
 
@@ -103,12 +80,70 @@ section {
         transform: translateY(-5px);
     }
 
-/* Фото */
-.photo-grid {
+/* ------------------------ */
+/* КОМАНДА */
+/* ------------------------ */
+.team-container {
     display: flex;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
     flex-wrap: wrap;
-    justify-content: center;
+}
+
+.team-text {
+    flex: 2;
+}
+
+.stack-gallery {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    flex: 1;
+}
+
+    .stack-gallery img {
+        position: absolute;
+        width: 220px;
+        height: 150px;
+        object-fit: cover;
+        border: 3px solid #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+        .stack-gallery img:nth-child(1) {
+            z-index: 3;
+            top: 0;
+            left: 0;
+        }
+
+        .stack-gallery img:nth-child(2) {
+            z-index: 2;
+            top: 15px;
+            left: 15px;
+        }
+
+        .stack-gallery img:nth-child(3) {
+            z-index: 1;
+            top: 30px;
+            left: 30px;
+        }
+
+        .stack-gallery img:hover {
+            transform: scale(1.05);
+            z-index: 5;
+        }
+
+/* ------------------------ */
+/* ФОТОГАЛЕРЕЯ (Grid) */
+/* ------------------------ */
+.photo-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    justify-items: center;
 }
 
     .photo-grid figure {
@@ -119,30 +154,18 @@ section {
         transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
 
-    .photo-grid img {
-        width: 100%;
-        display: block;
-        transition: transform 0.5s ease;
-    }
+        .photo-grid figure:hover img {
+            transform: scale(1.1);
+        }
 
-    .photo-grid figure:hover img {
-        transform: scale(1.1);
-    }
+        .photo-grid figure:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(178, 34, 34, 0.7);
+        }
 
-    .photo-grid figure:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 20px rgba(178,34,34,0.7);
-    }
-
-figcaption {
-    padding: 0.5rem;
-    text-align: center;
-    background: #b22222;
-    color: #fff;
-    font-weight: bold;
-}
-
-/* Таблиця */
+/* ------------------------ */
+/* ТАБЛИЦЯ */
+/* ------------------------ */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -180,17 +203,9 @@ tfoot td {
     font-weight: bold;
 }
 
-/* Підвал */
-footer {
-    text-align: center;
-    background: #000;
-    color: #aaa;
-    padding: 12px;
-    border-top: 2px solid #b22222;
-    margin-top: 30px;
-}
-
-/* Contact page layout */
+/* ------------------------ */
+/* CONTACT.HTML */
+/* ------------------------ */
 .contact-page form {
     display: flex;
     flex-direction: column;
@@ -211,10 +226,12 @@ footer {
     .login:hover,
     .feedback:hover {
         transform: scale(1.02);
-        box-shadow: 0 6px 14px rgba(178,34,34,0.6);
+        box-shadow: 0 6px 14px rgba(178, 34, 34, 0.6);
     }
 
-/* Анімації */
+/* ------------------------ */
+/* АНІМАЦІЇ */
+/* ------------------------ */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -238,60 +255,225 @@ footer {
         transform: translateY(0);
     }
 }
-.team-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 30px;
-}
 
-/* текст займає більше місця */
-.team-text {
-    flex: 2;
-}
+/* ------------------------ */
+/* МЕДІА-ЗАПИТИ */
+/* ------------------------ */
 
-.stack-gallery {
-    position: relative;
-    width: 220px; /* ширина стопки */
-    height: 150px; /* висота стопки */
-    flex: 1;
-}
-
-    /* усі фото однакового розміру */
-    .stack-gallery img {
-        position: absolute;
-        width: 220px; /* однакова ширина */
-        height: 150px; /* однакова висота */
-        object-fit: cover; /* обрізає зображення без спотворення */
-        border: 3px solid #fff;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        border-radius: 10px;
-        transition: transform 0.3s ease;
+/* Смартфони (до 480px) */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.4rem;
     }
 
-        /* перше фото */
-        .stack-gallery img:nth-child(1) {
-            z-index: 3;
-            top: 0;
-            left: 0;
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .team-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* АДАПТАЦІЯ STACK-GALLERY */
+    .stack-gallery {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+        .stack-gallery img {
+            position: static;
+            width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+            transform: none !important;
         }
 
-        /* друге фото */
-        .stack-gallery img:nth-child(2) {
-            z-index: 2;
-            top: 15px;
-            left: 15px;
+            .stack-gallery img:nth-child(2),
+            .stack-gallery img:nth-child(3) {
+                display: none;
+            }
+
+    main {
+        padding: 15px;
+    }
+
+    footer {
+        font-size: 0.8rem;
+    }
+}
+
+/* Планшети (481px–768px) */
+@media (max-width: 768px) {
+    .photo-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .team-container {
+        gap: 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* АДАПТАЦІЯ STACK-GALLERY */
+    .stack-gallery {
+        width: 180px;
+        height: 120px;
+    }
+
+        .stack-gallery img {
+            width: 180px;
+            height: 120px;
         }
 
-        /* третє фото */
-        .stack-gallery img:nth-child(3) {
-            z-index: 1;
-            top: 30px;
-            left: 30px;
-        }
+            .stack-gallery img:nth-child(2) {
+                top: 10px;
+                left: 10px;
+            }
 
-        /* ефект наведення */
-        .stack-gallery img:hover {
-            transform: scale(1.05);
-            z-index: 5;
+            .stack-gallery img:nth-child(3) {
+                top: 20px;
+                left: 20px;
+            }
+}
+
+/* Десктопи (від 1024px) */
+@media (min-width: 1024px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    main {
+        padding: 35px;
+    }
+
+    /* АДАПТАЦІЯ STACK-GALLERY — трішки більші */
+    .stack-gallery {
+        width: 260px;
+        height: 170px;
+    }
+
+        .stack-gallery img {
+            width: 260px;
+            height: 170px;
         }
+}
+
+/* ------------------------ */
+/* ПІДВАЛ */
+/* ------------------------ */
+footer {
+    text-align: center;
+    background: #000;
+    color: #aaa;
+    padding: 12px;
+    border-top: 2px solid #b22222;
+    margin-top: 30px;
+}
+
+/* ------------------------ */
+/* Адаптація форм */
+/* ------------------------ */
+
+.registration form input,
+.registration form select,
+.registration form textarea,
+.login form input,
+.login form select,
+.login form textarea,
+.feedback form input,
+.feedback form select,
+.feedback form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #111;
+    color: #fff;
+}
+
+/* Вирівнювання label + inputs */
+.registration form label,
+.login form label,
+.feedback form label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+/* Кнопки теж адаптивні */
+.registration form button,
+.login form button,
+.feedback form button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    background: #b22222;
+    color: #fff;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+    .registration form button:hover,
+    .login form button:hover,
+    .feedback form button:hover {
+        background: #d00000;
+    }
+
+/* ------------------------ */
+/* Адаптація на смартфонах */
+/* ------------------------ */
+@media (max-width: 480px) {
+    .registration,
+    .login,
+    .feedback {
+        padding: 15px;
+    }
+
+        .registration form input,
+        .login form input,
+        .feedback form input {
+            font-size: 16px;
+            padding: 12px;
+        }
+}
+
+
+
+.drag-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1;
+}
+
+.drag-item {
+    padding: 8px 12px;
+    background: #222;
+    border: 2px solid #b22222;
+    border-radius: 6px;
+    cursor: grab;
+    z-index: 2;
+}
+
+    .drag-item:active {
+        cursor: grabbing;
+    }
+

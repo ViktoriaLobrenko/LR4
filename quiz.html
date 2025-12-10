@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест — DOM вибір елементів</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header>
+        <!-- ✅ СЮДИ ТИ ВПИШЕШ СВОЮ ГРУПУ ТА ПІБ -->
+        <h1>QUIZ</h1>
+        <h2>ТЕМА: DOM — Методи вибору елементів та навігація</h2>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="contact.html">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="quiz-page">
+
+        <!-- ✅ КРОК 1: Форма для введення ПІБ та групи -->
+        <section id="user-form">
+            <h2>Введіть ваші дані</h2>
+            <form id="startForm">
+                <label>ПІБ: <input type="text" id="username" required></label>
+                <label>Група: <input type="text" id="group" required></label>
+                <button type="submit">Почати тест</button>
+            </form>
+        </section>
+
+        <!-- ✅ КРОК 2: Вибір рівня -->
+        <section id="difficulty-section" style="display:none;">
+            <h2>Оберіть рівень складності</h2>
+            <select id="difficulty">
+                <option value="easy">Початковий</option>
+                <option value="medium">Середній</option>
+                <option value="hard">Складний</option>
+            </select>
+            <button id="startQuizBtn">Почати</button>
+        </section>
+
+        <!-- ✅ КРОК 3: Питання -->
+        <section id="quiz-section" style="display:none;">
+            <h2>Питання</h2>
+            <div id="questions-container"></div>
+            <button id="finishBtn">Завершити</button>
+        </section>
+
+        <!-- ✅ КРОК 4: Результати -->
+        <section id="result-section" style="display:none;">
+            <h2>Результат</h2>
+
+            <!-- ✅ СЮДИ АВТОМАТИЧНО ПІДСТАВИТЬСЯ ПІБ ТА ГРУПА -->
+            <p><strong>ПІБ:</strong> <span id="result-name"></span></p>
+            <p><strong>Група:</strong> <span id="result-group"></span></p>
+
+            <p><strong>Ваш результат:</strong> <span id="result-score"></span> балів</p>
+            <button onclick="location.reload()">Пройти ще раз</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025. Тест з JavaScript | DOM</p>
+    </footer>
+
+    <!-- ✅ Підключення скрипта -->
+    <script src="js/script.js"></script>
+</body>
+</html>
